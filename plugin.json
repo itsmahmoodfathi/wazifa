@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wazifa",
+  "version": "0.1.1",
+  "description": "Job search for Egypt and the Middle East: find fitting jobs on local boards, check fit and red flags, tailor an ATS-safe CV in English or Arabic, write outreach, prepare for interviews and offers, and track every application. You press Submit.",
+  "author": {
+    "name": "itsmahmoodfathi",
+    "url": "https://github.com/itsmahmoodfathi"
+  },
+  "homepage": "https://github.com/itsmahmoodfathi/wazifa",
+  "repository": "https://github.com/itsmahmoodfathi/wazifa",
+  "license": "MIT",
+  "keywords": [
+    "job-search",
+    "career",
+    "cv",
+    "resume",
+    "ats",
+    "egypt",
+    "saudi-arabia",
+    "uae",
+    "gulf",
+    "mena",
+    "arabic"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/job-search-setup/SKILL.md",
+      "interface": {
+        "displayName": "Wazifa (MENA job search)",
+        "shortDescription": "Job search for Egypt, the Gulf and the Levant. You press Submit.",
+        "developerName": "itsmahmoodfathi",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/itsmahmoodfathi/wazifa",
+        "defaultPrompt": [
+          "Set up my job search",
+          "Is this job a good fit for me?",
+          "Prepare me for my interview"
+        ],
+        "brandColor": "#0B7A5C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: track-applications
-description: Keeps the job search tracker current and runs the weekly review: logs applications after the user submits, sets follow-up dates in working days for the employer's country, lists what is due, closes stale applications and reports the funnel (found, applied, interviews, offers). Use for "I applied", "log this application", "what's due", "follow-ups", "weekly job search review", or "update my tracker".
+description: 'Keeps the job search tracker current and runs the weekly review: logs applications after the user submits, sets follow-up dates in working days for the employer''s country, lists what is due, closes stale applications and reports the funnel (found, applied, interviews, offers). Use for "I applied", "log this application", "what''s due", "follow-ups", "weekly job search review", or "update my tracker".'
 ---
 
 # Track applications

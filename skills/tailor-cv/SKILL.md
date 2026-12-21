@@ -1,6 +1,6 @@
 ---
 name: tailor-cv
-description: Builds a tailored, ATS-safe CV for one job in English or Arabic from the user's master CV, using only true facts, then exports .docx and .pdf and runs an ATS check with the job's keywords until it passes. Use for "tailor my CV", "make a CV for this job", "ATS check my CV", "translate my CV to Arabic", or after evaluate-job says Apply.
+description: 'Builds a tailored, ATS-safe CV for one job in English or Arabic from the user''s master CV, using only true facts, then exports .docx and .pdf and runs an ATS check with the job''s keywords until it passes. Use for "tailor my CV", "make a CV for this job", "ATS check my CV", "translate my CV to Arabic", or after evaluate-job says Apply.'
 ---
 
 # Tailor the CV
@@ -22,11 +22,11 @@ description: Builds a tailored, ATS-safe CV for one job in English or Arabic fro
 ## Build
 1. Write `cv.md` in the job folder, in the master CV's format (`## Contact`, `## Summary`, `## Experience` with `### Title | Company | City | Dates`, bullets, and so on).
 2. Save the keyword list from FIT.md (true ones only) to `keywords.txt`, one per line.
-3. Export: `python3 <this skill>/scripts/build_cv.py "<job folder>/cv.md" --out "<job folder>/Firstname Lastname CV"`. It writes .docx, and .pdf when LibreOffice is installed. Without Python, paste cv.md into Word or Google Docs with plain headings and bullets, then export PDF.
-4. Check: `python3 <this skill>/scripts/ats_check.py "<job folder>/Firstname Lastname CV.pdf" "<job folder>/Firstname Lastname CV.docx" --keywords "<job folder>/keywords.txt" --out "<job folder>/ats-report.md"`.
-5. Fix every FAIL and rerun until it passes. Coverage target 70% or more of the true keywords. Never add an untrue keyword to raise the score.
+3. Export: `python3 "<this skill folder>/scripts/build_cv.py" "<job folder>/cv.md" --out "<job folder>/Firstname Lastname CV"`. It writes .docx with nothing to install, and .pdf with the Chrome or Edge already on the computer (or LibreOffice). On Windows, if `python3` is not found, use `py -3` or `python`. Without Python, paste cv.md into Word or Google Docs with plain headings and bullets, then export PDF.
+4. Check: `python3 "<this skill folder>/scripts/ats_check.py" "<job folder>/Firstname Lastname CV.pdf" "<job folder>/Firstname Lastname CV.docx" --keywords "<job folder>/keywords.txt" --out "<job folder>/ats-report.md"`.
+5. Fix every FAIL and rerun until it passes. Coverage target 70% or more of the true keywords. Never add an untrue keyword to raise the score. If a PDF row says NOT CHECKED, the .docx result still counts; offer the one install command it prints.
 6. Hiring-manager pass: reread the CV as the hiring manager in FIT.md. Does the top third answer the 3 doubts? Fix what the facts allow; leave the rest for interview prep.
 7. If PDF export or Python is not available, say so and give the user the steps to export it themselves.
 
 ## Output
-Record the coverage and result in FIT.md. Reply with: the CV files (attach or link), coverage, what changed from the master in 3 to 6 lines, the remaining gaps, and the next step (usually `outreach`).
+Record the coverage and result in FIT.md. Reply with: the CV files (attach or link), coverage, what changed from the master in 3 to 6 lines, the remaining gaps, and the next step (usually `job-outreach`).

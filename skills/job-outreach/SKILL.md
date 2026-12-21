@@ -1,6 +1,6 @@
 ---
-name: outreach
-description: Writes short, human outreach for a job in English or Arabic: a referral ask to a connection, a LinkedIn connection note under 300 characters, a message to the recruiter or hiring manager, a WhatsApp message where that is the local norm, a cover letter when asked, and follow-ups. Use for "write a message to the recruiter", "ask for a referral", "cover letter", "follow up", or after tailor-cv.
+name: job-outreach
+description: 'Writes short, human outreach for a job in English or Arabic: a referral ask to a connection, a LinkedIn connection note that fits the character limit, a message to the recruiter or hiring manager, a WhatsApp message where that is the local norm, a cover letter when asked, and follow-ups. Use for "write a message to the recruiter", "ask for a referral", "cover letter", "follow up", or after tailor-cv.'
 ---
 
 # Outreach
@@ -19,7 +19,7 @@ Rules for every message:
 
 Drafts to write in the job folder's `NOTE.md`:
 1. **Referral ask** (to a connection): who you are in one line, the job link, why you fit in one line, the ask ("would you be open to referring me, or telling me who the hiring manager is?"), an easy out.
-2. **LinkedIn connection note** to the hiring manager or recruiter: under 300 characters, counted.
+2. **LinkedIn connection note** to the hiring manager or recruiter: under 200 characters, counted (the limit on free LinkedIn accounts; Premium allows 300, so go longer only if the user has it). Free accounts also get only a few personalised notes a month: spend them on the hiring manager first.
 3. **Recruiter message** (LinkedIn or email, 60 to 120 words).
 4. **WhatsApp message**, only if the ad gives a WhatsApp number or the user says it is the norm for this employer: 2 to 4 lines, name, role, one proof, CV attached.
 5. **Cover letter**, only if the job asks for one: 150 to 250 words, three short paragraphs: why this role, the best proof, why this company.

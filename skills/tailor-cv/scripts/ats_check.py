@@ -10,7 +10,8 @@ Usage:
   python3 ats_check.py cv.docx cv.pdf --keywords "Power BI, SQL, stakeholder management" --min-coverage 75 --out ats-report.md
 keywords: a file with one phrase per line, or a comma-separated list. Lines starting with # are ignored.
 Exit code 1 when any check FAILS, so it can run in a loop until clean.
-Needs: python-docx for .docx; pdfplumber or pypdf (or the pdftotext tool) for .pdf. Free software, MIT licence.
+Word and text files need only Python. A PDF needs one free reader: "pip install pdfplumber" (or pypdf, or the
+pdftotext tool). Without one, the PDF row says NOT CHECKED and the other files are still checked. MIT licence.
 """
 import argparse
 import re
@@ -19,6 +20,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 TASHKEEL = re.compile('[' + chr(0x64B) + '-' + chr(0x652) + chr(0x670) + chr(0x640) + ']')
 BIDI = re.compile('[' + chr(0x200E) + chr(0x200F) + chr(0x202A) + '-' + chr(0x202E) + chr(0x2066) + '-' + chr(0x2069) + ']')
@@ -63,42 +65,39 @@ def read_pdf(path):
             text = '\n'.join((p.extract_text() or '') for p in r.pages)
         except ImportError:
             if shutil.which('pdftotext'):
-                text = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, text=True).stdout
+                text = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, encoding='utf-8', errors='replace').stdout
             else:
-                sys.exit('Install pdfplumber or pypdf (pip install pdfplumber) to read PDFs.')
+                return None, info
     # pdftotext keeps right-to-left (Arabic) text in reading order; most Python readers reverse it
     if shutil.which('pdftotext'):
-        alt = subprocess.run(['pdftotext', path, '-'], capture_output=True, text=True).stdout
+        alt = subprocess.run(['pdftotext', path, '-'], capture_output=True, encoding='utf-8', errors='replace').stdout
         if alt.strip():
             text = alt
     return BIDI.sub(' ', text), info
 
 
 def read_docx(path):
-    try:
-        from docx import Document
-    except ImportError:
-        sys.exit('Install python-docx (pip install python-docx) to read .docx files.')
-    doc = Document(path)
-    body = [p.text for p in doc.paragraphs]
-    for t in doc.tables:
-        for row in t.rows:
-            body.append(' '.join(c.text for c in row.cells))
-    header = []
-    for s in doc.sections:
-        for part in (s.header, s.footer):
-            header += [p.text for p in part.paragraphs if p.text.strip()]
+    """Read a Word file with Python only: body text, header and footer text, layout risks."""
+    w = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+    marks = {w + 'tab': '\t', w + 'br': '\n'}
+
+    def lines(xml):
+        return [''.join(marks.get(e.tag) or e.text or '' for e in p.iter() if e.tag == w + 't' or e.tag in marks)
+                for p in ElementTree.fromstring(xml).iter(w + 'p')]
+
     with zipfile.ZipFile(path) as z:
-        xml = z.read('word/document.xml').decode('utf8', 'ignore')
+        raw = z.read('word/document.xml')
+        header = [x for n in z.namelist() if re.match(r'word/(header|footer)\d*\.xml$', n) for x in lines(z.read(n)) if x.strip()]
+    xml = raw.decode('utf-8', 'ignore')
     cols = [int(n) for n in re.findall(r'<w:cols[^>]*w:num="(\d+)"', xml)]
     info = {
-        'tables': len(doc.tables),
+        'tables': len(re.findall(r'<w:tbl[ >]', xml)),
         'textboxes': xml.count('<w:txbxContent'),
         'images': xml.count('<w:drawing') + xml.count('<w:pict'),
         'columns': max(cols) if cols else 1,
         'header_text': '\n'.join(header),
     }
-    return '\n'.join(body), info
+    return BIDI.sub(' ', '\n'.join(lines(raw))), info
 
 
 def read_any(path):
@@ -107,14 +106,14 @@ def read_any(path):
         return read_pdf(path)
     if ext == '.docx':
         return read_docx(path)
-    return Path(path).read_text(encoding='utf-8'), {}
+    return Path(path).read_text(encoding='utf-8-sig'), {}
 
 
 def load_keywords(arg):
     if not arg:
         return []
     p = Path(arg)
-    raw = p.read_text(encoding='utf-8').splitlines() if p.exists() else arg.split(',')
+    raw = p.read_text(encoding='utf-8-sig').splitlines() if p.is_file() else arg.split(',')
     out = []
     for k in raw:
         k = re.sub(r'^\s*[-*\d.)]+\s*', '', k).strip()
@@ -131,6 +130,8 @@ def has_phrase(haystack, phrase):
 def check(path, keywords, min_cov):
     rows = []  # (level, check, detail)
     text, info = read_any(path)
+    if text is None:
+        return [('WARN', 'NOT CHECKED', 'no PDF reader on this computer. Run: python3 -m pip install pdfplumber, or check the .docx instead.')]
     t = norm(text)
     words = len(re.findall(r'\w+', text))
 
@@ -200,6 +201,9 @@ def check(path, keywords, min_cov):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):  # Windows consoles cannot always print Arabic
+            stream.reconfigure(encoding='utf-8', errors='replace')
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('files', nargs='+')
     ap.add_argument('--keywords', help='file with one phrase per line, or a comma-separated list')

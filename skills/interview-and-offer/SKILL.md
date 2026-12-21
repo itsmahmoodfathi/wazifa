@@ -1,6 +1,6 @@
 ---
 name: interview-and-offer
-description: Prepares the user for an interview and for the offer in Egypt and the Gulf: likely questions with answers from the story bank, questions to ask, a mock interview, salary talk (net vs gross, allowances, housing, insurance, end of service), comparing offers and a counter-offer message. Use for "I have an interview", "prepare me", "mock interview", "they made me an offer", "how much should I ask", or "compare these offers".
+description: 'Prepares the user for an interview and for the offer in Egypt and the Gulf: likely questions with answers from the story bank, questions to ask, a mock interview, salary talk (net vs gross, allowances, housing, insurance, end of service), comparing offers and a counter-offer message. Use for "I have an interview", "prepare me", "mock interview", "they made me an offer", "how much should I ask", or "compare these offers".'
 ---
 
 # Interview and offer

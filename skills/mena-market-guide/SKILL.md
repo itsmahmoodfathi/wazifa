@@ -1,6 +1,6 @@
 ---
 name: mena-market-guide
-description: Market knowledge for job seekers in Egypt, Saudi Arabia, the UAE and the wider Gulf and Levant. Job boards per country, hiring norms, salary and package terms, nationalisation quotas, legal basics and scam signs. Read it when another job search skill needs a country fact, or when the user asks how hiring works in a MENA country.
+description: 'Market knowledge for job seekers in Egypt, Saudi Arabia, the UAE and the wider Gulf and Levant. Job boards per country, hiring norms, salary and package terms, nationalisation quotas, legal basics and scam signs. Read it when another job search skill needs a country fact, or when the user asks how hiring works in a MENA country.'
 ---
 
 # MENA market guide

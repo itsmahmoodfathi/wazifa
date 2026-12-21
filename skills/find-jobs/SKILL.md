@@ -1,13 +1,13 @@
 ---
 name: find-jobs
-description: Searches Egyptian, Gulf and remote job boards and company career pages for jobs that fit the user's profile, removes duplicates, closed and suspicious posts, scores each one quickly and writes a ranked shortlist to the tracker. Use for "find jobs", "search jobs for me", "any new jobs", "scan LinkedIn and Wuzzuf", or a weekly job search run.
+description: 'Searches Egyptian, Gulf and remote job boards and company career pages for jobs that fit the user''s profile, removes duplicates, closed and suspicious posts, scores each one quickly and writes a ranked shortlist to the tracker. Use for "find jobs", "search jobs for me", "any new jobs", "scan LinkedIn and Wuzzuf", or a weekly job search run.'
 ---
 
 # Find jobs
 
 ## Before searching
 1. Open the workspace (rules in the job-search-setup skill) and read `AGENTS.md`, `profile/PROFILE.md`, `sources.md` and `applications/TRACKER.md`.
-2. Read the mena-market-guide skill: `references/boards.md` for each market in the profile and `references/red-flags.md`.
+2. Read the mena-market-guide skill: `../mena-market-guide/references/boards.md` for each market in the profile and `../mena-market-guide/references/red-flags.md`.
 3. Build the query set: each target title in English, plus Arabic where the market uses Arabic ads, times each city or "remote". Add 2 to 3 close titles employers use for the same work. Keep it under 20 queries.
 
 ## Search

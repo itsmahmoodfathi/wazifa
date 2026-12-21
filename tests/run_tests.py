@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Test the setup, CV and ATS scripts with the fictional sample, in English and Arabic. Any system.
+Usage: python3 tests/run_tests.py      Needs: pip install pdfplumber (only to read the PDFs back)
+"""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CV = ROOT / "skills/tailor-cv/scripts"
+JOB = next((ROOT / "examples/sample-workspace/applications").glob("*Example Telecom*"))
+ARABIC = ROOT / "tests/cv-ar.md"
+KEYWORDS_AR = "Power BI, SQL, \u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a"
+
+
+def py(script, *args, code=0):
+    p = subprocess.run([sys.executable, str(script), *map(str, args)], capture_output=True, text=True, encoding="utf-8")
+    assert p.returncode == code, f"{Path(script).name}: exit {p.returncode}, expected {code}\n{p.stdout}\n{p.stderr}"
+    return p.stdout
+
+
+def main():
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t)
+        ws = tmp / "my wazifa"
+        new = ROOT / "skills/job-search-setup/scripts/new_workspace.py"
+        py(new, ws)
+        for f in ("AGENTS.md", "CLAUDE.md", ".gemini/settings.json", "profile/PROFILE.md", "applications/TRACKER.md"):
+            assert (ws / f).is_file(), f
+        (ws / "profile/PROFILE.md").write_text("mine", encoding="utf-8")
+        assert "(0 files added)" in py(new, ws)
+        assert (ws / "profile/PROFILE.md").read_text(encoding="utf-8") == "mine", "setup overwrote a file"
+        print("ok   workspace")
+
+        for name, md, kw in (("Nour Hassan CV", JOB / "cv.md", JOB / "keywords.txt"), ("Arabic CV", ARABIC, KEYWORDS_AR)):
+            out = tmp / name
+            print("    ", py(CV / "build_cv.py", md, "--out", out).strip().replace("\n", " | "))
+            files = [out.with_suffix(".docx")] + [p for p in [out.with_suffix(".pdf")] if p.exists()]
+            py(CV / "ats_check.py", *files, "--keywords", kw)
+            print(f"ok   {name}: {len(files)} file(s) pass the ATS check")
+        if "--need-pdf" in sys.argv:
+            assert (tmp / "Arabic CV.pdf").exists(), "no PDF was made"
+        py(CV / "ats_check.py", JOB / "cv.md", "--keywords", "SAP, Oracle, payroll", code=1)
+        print("ok   missing keywords fail")
+
+
+if __name__ == "__main__":
+    main()
