@@ -1,105 +1,200 @@
-# Wazifa (وظيفة): AI job search for Egypt and the Middle East
+<p align="center"><img alt="Wazifa" src="assets/readme-hero.png" width="100%"></p>
 
-**An AI job search assistant built for Egypt and the Middle East.** It finds jobs on the boards people here actually use, tells you honestly if a job fits, builds an ATS-safe CV in English or Arabic for each job, writes the messages, prepares you for the interview and the salary talk, and tracks everything. You stay in control: it never applies, sends or pays anything without your yes.
+<p align="center">
+<a href="https://github.com/itsmahmoodfathi/wazifa/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/itsmahmoodfathi/wazifa?label=release"></a>
+<a href="https://github.com/itsmahmoodfathi/wazifa/actions/workflows/validate.yml"><img alt="Tests on Windows, Mac and Linux" src="https://img.shields.io/github/actions/workflow/status/itsmahmoodfathi/wazifa/validate.yml?branch=main&label=Windows%20%C2%B7%20Mac%20%C2%B7%20Linux"></a>
+<a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+</p>
 
-[العربية](README.ar.md)
+<p align="center"><a href="#install"><b>Install</b></a> · <a href="#what-you-can-say">What you can say</a> · <a href="#something-not-working">Help</a> · <a href="README.ar.md"><b>بالعربي</b></a></p>
 
-*Wazifa* (وظيفة) is Arabic for "job". It is a MENA job search assistant for job seekers in Egypt, Saudi Arabia, the UAE, the Gulf and the Levant, and for expats looking for work in the region.
+# Wazifa
 
-**Do I need a folder first?** No. Open Claude Code anywhere and say "set up my job search". It creates your workspace (`~/wazifa`, or uses the current folder if it is empty) with your profile, master CV, story bank and tracker, and tells you which folder to open next time.
+**Find the right job in Egypt and the Gulf, with a CV made for each one.** Wazifa (وظيفة, "job") reads the job post, tells you honestly if it fits, builds an ATS-safe CV in English or Arabic, writes the message, prepares you for the interview and tracks everything. It never applies, sends or pays: **you press Apply.**
 
-## Easiest way: give your AI the link
-
-Paste this into Claude Code (the terminal, the desktop app or claude.ai/code):
-```
-Install the plugin from https://github.com/itsmahmoodfathi/wazifa
-```
-Or in Arabic, Claude understands it the same way:
-```
-نزّلي البلجن ده: https://github.com/itsmahmoodfathi/wazifa
-```
-Claude reads this page and runs the install for you. Then open a new session (or type `/reload-plugins`) and say what you want, for example "set up my job search".
-
-Using claude.ai, ChatGPT or another chat app? They cannot install from a link. Download the zips from the [latest release](https://github.com/itsmahmoodfathi/wazifa/releases/latest) and follow [Use it in chat apps](#use-it-in-chat-apps).
-
-## Why another one
-Tools like career-ops are excellent, but they are built around the US and European market and mostly around tech roles. Job hunting in Cairo, Riyadh or Dubai has its own rules:
-
-- **Local boards:** Wuzzuf, Forasna, Bayt, NaukriGulf, GulfTalent, LinkedIn and company career pages, searched in English and Arabic.
-- **Local filters:** nationality quotas (Saudisation, Emiratisation), professional licences, military status, gender or age lines in ads, Arabic level, relocation and visas.
-- **Local money:** net vs gross EGP, social and medical insurance, bonus months, Gulf packages (basic, housing, transport, tickets, end of service), and offers compared on cost of living.
-- **Local law basics:** Egypt's Labour Law 14 of 2025 (3-month resignation notice), with official sources and a "check the date" rule for anything that changes.
-- **Scam checks:** visa fees, deposit requests, WhatsApp-only offers and unlicensed agents.
-- **Arabic CVs done right:** right-to-left layout, numbers and emails kept readable, ATS check that understands Arabic text.
-- **Any profession:** accounting, sales, HR, engineering, operations, data, marketing, not only software.
-- **No setup wall:** plain Markdown skills plus two small optional Python scripts. No Node, no database, no server.
-
-## What is inside
-| Skill | What it does |
-|---|---|
-| `job-search-setup` | Creates your private workspace from your CV or a 10-minute interview |
-| `find-jobs` | Searches your boards, removes duplicates, closed posts and scams, ranks a shortlist |
-| `evaluate-job` | One job: gates, requirement-by-requirement evidence, gaps, salary fit, keywords, 1 to 5 score |
-| `tailor-cv` | Builds the CV for that job from true facts only, exports .docx and .pdf, runs the ATS check |
-| `outreach` | Referral ask, LinkedIn note under 300 characters, recruiter message, WhatsApp, cover letter, follow-up |
-| `interview-and-offer` | Likely questions with answers from your stories, mock interview, salary talk, offer comparison |
-| `track-applications` | Tracker, follow-up dates in the employer's working days, weekly review |
-| `apply-to-job` | The full flow for one job, stopping for your yes |
-| `mena-market-guide` | Country notes, boards, red flags, with sources |
-
-Scripts in `skills/tailor-cv/scripts/`:
-- `build_cv.py`: Markdown CV to a clean one-column .docx and .pdf (Arabic switches to right-to-left).
-- `ats_check.py`: checks a .pdf or .docx for readable text, contact in the body, standard headings, tables, text boxes, columns, images, dates, odd characters and keyword coverage, in English and Arabic.
+<p align="center"><img alt="Wazifa demo" src="assets/readme-demo.gif" width="100%"></p>
+<p align="center"><sub>A run on the fictional sample in <a href="examples/sample-workspace">examples/sample-workspace</a>.</sub></p>
 
 ## Install
 
-**Claude Code**
+Pick your AI tool. The Claude app is the easiest: no terminal, and it works on the free plan too.
+
+<img alt="Four steps in the Claude app: Customize, Plugins, Add. Add marketplace and paste itsmahmoodfathi/plugins. Press Add next to wazifa. Open a new chat and say: set up my job search" src="assets/readme-install.png" width="100%">
+
+<details open>
+<summary><b>Claude app or claude.ai</b></summary>
+
+1. Open **Customize**, then **Plugins**, then **Add**, then **Add marketplace**.
+2. Paste `itsmahmoodfathi/plugins` and confirm.
+3. Press **Add** next to **wazifa**.
+4. Open a new chat and say **"set up my job search"**.
+
+In a normal chat you upload files and get files back. To let Claude work in a folder on your computer, use the **Code** tab of the desktop app (paid plans).
+
+Your screen has no Add marketplace? Download `wazifa-plugin.zip` from the [latest release](https://github.com/itsmahmoodfathi/wazifa/releases/latest) and choose **Upload plugin**.
+
+</details>
+
+<details>
+<summary><b>Claude Code (terminal, desktop or web)</b></summary>
+
+Paste this into Claude Code and it installs itself:
+```
+Install the plugin from https://github.com/itsmahmoodfathi/wazifa
+```
+Or type the two commands:
 ```
 /plugin marketplace add itsmahmoodfathi/plugins
 /plugin install wazifa@itsmahmoodfathi
 ```
-Update later with `/plugin marketplace update itsmahmoodfathi`.
+Then open a new session and say **"set up my job search"**.
 
-**Claude (web or desktop)**: run `python3 scripts/package_skills.py`, then upload the zips from `dist/` as skills in Claude's settings.
+</details>
 
-**ChatGPT, Gemini, Codex, Cursor or any assistant that reads files**: download this repository, add it to your project, and tell the assistant: "Read AGENTS.md and follow the skill that fits my request."
+<details>
+<summary><b>Codex and the ChatGPT desktop app</b></summary>
 
-Python 3 with `python-docx` and `pdfplumber` (`pip install python-docx pdfplumber`) is needed only for the scripts. LibreOffice makes the PDF; without it, export the .docx from Word or Google Docs.
+In a terminal:
+```
+codex plugin marketplace add itsmahmoodfathi/plugins
+codex plugin add wazifa@itsmahmoodfathi
+```
+Then start a new session and say **"set up my job search"**.
 
-## Start
-1. Say: **"set up my job search"** and give it your CV.
-2. Say: **"find jobs"**, or paste a job link and say **"apply to this job"**.
-3. Read the checklist it gives you, press Apply yourself, then say **"I applied"**.
+</details>
 
-Try it first on the fictional sample in `examples/sample-workspace/` (Nour Hassan, data analyst, Cairo).
+<details>
+<summary><b>Gemini CLI</b></summary>
 
-## Your data
-Your CV, salary and applications stay in your own workspace folder, outside this repository. Keep that folder private. The plugin never sends anything anywhere by itself; the assistant you use follows its own privacy terms.
+```
+gemini extensions install https://github.com/itsmahmoodfathi/wazifa
+```
+Then start `gemini` and say **"set up my job search"**.
+
+</details>
+
+<details>
+<summary><b>GitHub Copilot CLI</b></summary>
+
+```
+copilot plugin marketplace add itsmahmoodfathi/plugins
+copilot plugin install wazifa@itsmahmoodfathi
+```
+
+</details>
+
+<details>
+<summary><b>Cursor and other AI agents</b></summary>
+
+With [Node.js](https://nodejs.org) installed, run this in your folder and pick your tool from the list:
+```
+npx skills@latest add itsmahmoodfathi/wazifa
+```
+
+</details>
+
+<details>
+<summary><b>ChatGPT on the web, Gemini app, or any other chat</b></summary>
+
+You get the method, without the automatic install.
+
+1. Download the skill zips you want from the [latest release](https://github.com/itsmahmoodfathi/wazifa/releases/latest) and unzip them.
+2. Create a Project (ChatGPT) or a Gem (Gemini) and add the `SKILL.md` files to it.
+3. Say: **"Follow the SKILL.md that fits my request. Set up my job search."**
+
+On ChatGPT Business, Enterprise and Edu you can upload each zip as a skill instead: **Plugins**, **Skills**, **Add**, **Upload from your computer**.
+
+</details>
+
+## First time using Claude Code?
+
+You do not need to know the terminal, and you do not need to create any folder first.
+
+1. Install the [Claude app](https://claude.com/download) for Windows or Mac and sign in with a paid Claude plan.
+2. **Windows only:** install [Git for Windows](https://git-scm.com/download/win), keep every default answer, then restart the Claude app.
+3. Open the **Code** tab and choose any folder, for example Documents.
+4. Paste the install line, answer **yes** when it asks to run a command, and open a new session when it says it is done.
+5. Say **"set up my job search"**. It asks you a few questions, creates the folder, and tells you which one to open next time.
+
+## What you can say
+
+Talk normally, in English or Arabic. These are examples, not commands.
+
+| Say | You get | Skill |
+|---|---|---|
+| "set up my job search" | your private workspace, from your CV or a 10-minute interview | [`job-search-setup`](skills/job-search-setup/SKILL.md) |
+| "find jobs" | a ranked shortlist from Wuzzuf, Bayt, LinkedIn and more, without duplicates, closed posts and scams | [`find-jobs`](skills/find-jobs/SKILL.md) |
+| "is this job a good fit?" | a score from 1 to 5, with proof from your CV for each requirement | [`evaluate-job`](skills/evaluate-job/SKILL.md) |
+| "tailor my CV for this job" | a .docx and .pdf in English or Arabic, checked for ATS, true facts only | [`tailor-cv`](skills/tailor-cv/SKILL.md) |
+| "write a message to the recruiter" | a referral ask, a LinkedIn note, a WhatsApp message or a cover letter | [`job-outreach`](skills/job-outreach/SKILL.md) |
+| "prepare me for the interview" | likely questions with your own stories, a mock interview, salary talk | [`interview-and-offer`](skills/interview-and-offer/SKILL.md) |
+| "what is due this week?" | your tracker, follow-up dates and a weekly review | [`track-applications`](skills/track-applications/SKILL.md) |
+| "apply to this job" | all the steps for one job, stopping for your yes | [`apply-to-job`](skills/apply-to-job/SKILL.md) |
+| "is this offer a scam?" | country facts, visas, quotas and warning signs, with sources | [`mena-market-guide`](skills/mena-market-guide/SKILL.md) |
+
+## Made for this market
+
+- **Local boards:** Wuzzuf, Forasna, Bayt, NaukriGulf, GulfTalent, LinkedIn and company career pages, in English and Arabic.
+- **Local filters:** nationality quotas, professional licences, military status, relocation and visas.
+- **Local money:** net or gross EGP, insurance, bonus months, and Gulf packages with housing, transport, tickets and end of service.
+- **Scam checks:** visa fees, deposits, WhatsApp-only offers and unlicensed agents.
+- **Arabic CVs that work:** right to left, with numbers and emails still readable.
+- **Any profession:** accounting, sales, HR, engineering, operations, data, marketing and more.
+
+Looking for tech jobs worldwide? [career-ops](https://github.com/career-ops-hq/career-ops) is a much bigger project and a great choice. Wazifa is small on purpose and knows this region.
 
 ## Honest limits
-- It reads boards the way you would. It does not mass-scrape, log in for you or bypass limits, so some boards will need your browser or a pasted job.
-- Country notes are a starting point, not legal or immigration advice. Laws and quotas change; the skills check sources and dates, and you should too.
-- An ATS check is a proxy. A human reads your CV in the end.
 
-## Contributing
-Corrections to country notes, new boards and scam patterns are the most useful. See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licence.
+- It reads job boards the way you do. It does not mass-scrape, log in for you or get around limits, so some boards need your browser or a pasted job post.
+- Country notes are a starting point, not legal or immigration advice. The skills check dates and sources, and you should too.
+- An ATS check is an estimate. A person reads your CV in the end.
 
-## For AI assistants: how to install this plugin
+## Your data
 
-If a user gives you this repository's link and asks you to install it, run these two commands in a shell (or the same commands after `/plugin` inside Claude Code):
-```
-claude plugin marketplace add itsmahmoodfathi/plugins
-claude plugin install wazifa@itsmahmoodfathi
-```
-- If the marketplace already exists, run `claude plugin marketplace update itsmahmoodfathi` and then the install command.
-- If cloning fails with "Host key verification failed" (git over SSH), run the same commands with HTTPS for that run only: put `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=git@github.com:` in front of each command. Do not change the user's git or SSH settings.
-- Then tell the user to open a new session or type `/reload-plugins`, and name one thing to try.
-- Never ask the user for a password or token. The repositories are public.
+Your CV, salary and applications stay in your own workspace folder, never in this repository. Keep that folder private. The plugin sends nothing by itself; the AI tool you use has its own privacy terms.
 
-## Use it in chat apps
+The CV builder needs Python 3 only, and uses the Chrome or Edge you already have for the PDF. No Python? The AI gives you the text and the steps for Word or Google Docs.
 
-Every [release](https://github.com/itsmahmoodfathi/wazifa/releases/latest) has one zip per skill (`wazifa-<skill>.zip`) and the whole plugin (`wazifa-plugin.zip`).
+## Something not working?
 
-- **claude.ai** (web or desktop): open **Plugins** in the sidebar (claude.ai/plugins), click **Add**, then **Upload plugin**, and pick `wazifa-plugin.zip`. If your sidebar shows **Customize** instead, go to Customize, Skills, **+**, **Create skill**, **Upload a skill**, and upload the skill zips one by one. Code execution must be on in Settings.
-- **ChatGPT**: open **Skills**, then **Create**, then **Upload from your computer**, and pick a skill zip. Repeat for each skill you want. On a work plan, an admin may need to allow custom skills.
-- **Codex, Gemini CLI, Cursor and other agents**: clone this repository; they read the `skills/*/SKILL.md` files and `AGENTS.md`-style instructions directly.
+| You see | Do this |
+|---|---|
+| The skill does not start | Open a **new** session or chat. In Claude Code you can also type `/reload-plugins`. |
+| `git` is not found, or cloning fails, on Windows | Install [Git for Windows](https://git-scm.com/download/win), restart the app and install again. |
+| "Host key verification failed" | Tell your AI: "install it over HTTPS, the steps are in the README". |
+| `python3` is not found | Windows: install Python from the Microsoft Store. Mac: run `xcode-select --install`. Or tell your AI, and it helps you. |
+| Something else | [Tell me here](https://github.com/itsmahmoodfathi/wazifa/issues/new/choose) which AI tool and system you use, and what you saw. |
+
+## Update
+
+| Tool | How |
+|---|---|
+| Claude app | **Customize**, **Plugins**, then update the plugin |
+| Claude Code | `claude plugin marketplace update itsmahmoodfathi`, then `claude plugin update wazifa@itsmahmoodfathi` |
+| Codex | `codex plugin marketplace upgrade`, then the `codex plugin add` line again |
+| Gemini CLI | `gemini extensions update wazifa` |
+| Copilot CLI | `copilot plugin update wazifa@itsmahmoodfathi` |
+| Others | `npx skills@latest update` |
+
+What changed: [CHANGELOG.md](CHANGELOG.md).
+
+## For AI assistants
+
+If a user gives you this link and asks you to install it, run the lines for the tool you are running in, in a shell:
+
+| You are | Run |
+|---|---|
+| Claude Code | `claude plugin marketplace add itsmahmoodfathi/plugins` then `claude plugin install wazifa@itsmahmoodfathi` |
+| Codex | `codex plugin marketplace add itsmahmoodfathi/plugins` then `codex plugin add wazifa@itsmahmoodfathi` |
+| Gemini CLI | `gemini extensions install https://github.com/itsmahmoodfathi/wazifa` |
+| Copilot CLI | `copilot plugin marketplace add itsmahmoodfathi/plugins` then `copilot plugin install wazifa@itsmahmoodfathi` |
+| Any other agent | `npx skills@latest add itsmahmoodfathi/wazifa` |
+
+- If the marketplace is already there, update it first, then install.
+- If cloning fails with "Host key verification failed", use HTTPS for that run only: put `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=git@github.com:` in front of each command. Do not change the user's git or SSH settings.
+- Then tell the user to open a new session, and to say "set up my job search".
+- Never ask for a password or token. This repository is public.
+
+## Contributing and licence
+
+Ideas and fixes are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Free under the [MIT licence](LICENSE). More free plugins: [itsmahmoodfathi/plugins](https://github.com/itsmahmoodfathi/plugins).

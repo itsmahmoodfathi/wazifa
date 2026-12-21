@@ -1,45 +1,142 @@
-# وظيفة (Wazifa): البحث عن وظيفة بالذكاء الاصطناعي لمصر والشرق الأوسط
+<p align="center"><img alt="Wazifa" src="assets/readme-hero-ar.png" width="100%"></p>
 
-**مساعد ذكاء اصطناعي للبحث عن وظيفة، مصمم لمصر والشرق الأوسط.** يدوّر على الوظائف في المواقع اللي الناس هنا بتستخدمها فعلًا، يقولك بصراحة الوظيفة مناسبة ولا لأ، يعمل CV مخصص لكل وظيفة بالعربي أو الإنجليزي ويعدّي من الـ ATS، يكتب الرسائل، يجهزك للإنترفيو وللكلام في المرتب، ويتابع كل حاجة. القرار دايمًا في إيدك: مفيش تقديم ولا إرسال ولا دفع من غير موافقتك.
+<p align="center"><a href="README.md"><b>English</b></a></p>
 
-**محتاج أعمل فولدر الأول؟** لأ. افتح Claude Code في أي مكان وقول "set up my job search". هيعمل لك فولدر لوحده (wazifa في الـ home) فيه البروفايل والـ CV والـ tracker، وفي الآخر هيقولك تفتح Claude Code في الفولدر ده المرة الجاية.
+<div dir="rtl">
 
-## أسهل طريقة: ادّي الـ AI اللينك
+# وظيفة (Wazifa)
 
-الصق ده في Claude Code:
-```
-نزّلي البلجن ده: https://github.com/itsmahmoodfathi/wazifa
-```
-Claude هيقرا الصفحة وينزّله لوحده. بعدها افتح session جديدة وقول "set up my job search" أو "جهّزلي البحث عن شغل".
+**دوّر على شغل في مصر والخليج، بـ CV معمول لكل وظيفة.** وظيفة بيقرا الإعلان ويقولك بصراحة مناسب ليك ولا لأ، ويعمل CV بالعربي أو الإنجليزي يعدّي من الـ ATS، ويكتب الرسالة، ويجهزك للإنترفيو، ويتابع كل حاجة. مش بيقدّم ولا بيبعت ولا بيدفع: **إنت اللي بتدوس Apply.**
 
-بتستخدم claude.ai أو ChatGPT؟ نزّل الملفات من [آخر Release](https://github.com/itsmahmoodfathi/wazifa/releases/latest):
-- claude.ai: Plugins ثم Add ثم Upload plugin، واختار wazifa-plugin.zip.
-- ChatGPT: Skills ثم Create ثم Upload from your computer، واختار zip لكل skill.
-
-## ليه مش career-ops؟
-career-ops أداة ممتازة، لكنها مبنية على سوق أمريكا وأوروبا ووظائف التكنولوجيا غالبًا. هنا الوضع مختلف:
-- **المواقع المحلية:** Wuzzuf وForasna وBayt وNaukriGulf وGulfTalent وLinkedIn وصفحات التوظيف في الشركات، بالعربي والإنجليزي.
-- **الشروط المحلية:** السعودة والتوطين، التراخيص المهنية، موقف التجنيد، شروط النوع والسن في الإعلانات، مستوى العربي، السفر والفيزا.
-- **الفلوس:** صافي ولا إجمالي بالجنيه، التأمينات الاجتماعية والطبية، أشهر البونص، وباقات الخليج (أساسي، سكن، مواصلات، تذاكر، نهاية خدمة).
-- **القانون:** قانون العمل المصري 14 لسنة 2025 (إخطار الاستقالة 3 شهور)، مع مصادر رسمية وتاريخ آخر مراجعة.
-- **كشف النصب:** رسوم الفيزا، طلب فلوس مقدمًا، عروض على الواتساب بس، ومكاتب سفر غير مرخصة.
-- **CV عربي مضبوط:** اتجاه من اليمين للشمال، أرقام وإيميلات مقروءة، وفحص ATS بيفهم العربي.
-- **أي مهنة:** محاسبة، مبيعات، موارد بشرية، هندسة، تشغيل، بيانات، تسويق.
+<p align="center"><img alt="مثال" src="assets/readme-demo.gif" width="100%"></p>
 
 ## التثبيت
-**Claude Code:**
+
+اختار الأداة اللي بتستخدمها.
+
+<img alt="خطوات التثبيت في تطبيق Claude" src="assets/readme-install-ar.png" width="100%">
+
+<details open>
+<summary><b>تطبيق Claude أو claude.ai (الأسهل، وعلى الخطة المجانية كمان)</b></summary>
+
+1. افتح **Customize** وبعدها **Plugins** وبعدها **Add** وبعدها **Add marketplace**.
+2. الصق `itsmahmoodfathi/plugins` ووافق.
+3. دوس **Add** جنب **wazifa**.
+4. افتح شات جديد وقول **"set up my job search"**.
+
+مش لاقي Add marketplace؟ نزّل `wazifa-plugin.zip` من [آخر إصدار](https://github.com/itsmahmoodfathi/wazifa/releases/latest) واختار **Upload plugin**.
+
+</details>
+
+<details>
+<summary><b>Claude Code أو تبويب Code في تطبيق Claude</b></summary>
+
+الصق السطر ده وهو هينزّل لوحده:
+
 ```
-/plugin marketplace add itsmahmoodfathi/plugins
-/plugin install wazifa@itsmahmoodfathi
+Install the plugin from https://github.com/itsmahmoodfathi/wazifa
 ```
-**ChatGPT أو Gemini أو أي مساعد بيقرأ ملفات:** نزّل المستودع، ضيفه للمشروع، وقول للمساعد: "اقرأ AGENTS.md واتبع الـ skill المناسبة لطلبي."
 
-## ابدأ
-1. قول: **"set up my job search"** وابعت الـ CV بتاعك.
-2. قول: **"find jobs"** أو ابعت لينك وظيفة وقول **"apply to this job"**.
-3. اتبع الخطوات، دوس Apply بنفسك، وبعدها قول **"I applied"**.
+وبعدها افتح session جديدة وقول **"set up my job search"**.
 
-## بياناتك
-الـ CV والمرتب والتقديمات بتفضل في فولدر خاص بيك برا المستودع ده. خليه خاص.
+</details>
 
-الترخيص MIT.
+<details>
+<summary><b>Codex وتطبيق ChatGPT على الكمبيوتر</b></summary>
+
+```
+codex plugin marketplace add itsmahmoodfathi/plugins
+codex plugin add wazifa@itsmahmoodfathi
+```
+
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+```
+gemini extensions install https://github.com/itsmahmoodfathi/wazifa
+```
+
+</details>
+
+<details>
+<summary><b>GitHub Copilot CLI</b></summary>
+
+```
+copilot plugin marketplace add itsmahmoodfathi/plugins
+copilot plugin install wazifa@itsmahmoodfathi
+```
+
+</details>
+
+<details>
+<summary><b>Cursor وأي أداة تانية</b></summary>
+
+محتاج [Node.js](https://nodejs.org):
+
+```
+npx skills@latest add itsmahmoodfathi/wazifa
+```
+
+</details>
+
+<details>
+<summary><b>ChatGPT على الويب أو تطبيق Gemini</b></summary>
+
+1. نزّل ملفات الـ skills من [آخر إصدار](https://github.com/itsmahmoodfathi/wazifa/releases/latest) وفك الضغط.
+2. اعمل Project في ChatGPT أو Gem في Gemini وضيف ملفات `SKILL.md`.
+3. قول: **"امشي على ملف SKILL.md المناسب لطلبي"**.
+
+</details>
+
+## أول مرة تستخدم Claude Code؟
+
+مش محتاج تعرف الـ terminal، ومش محتاج تعمل أي فولدر قبلها.
+
+1. نزّل [تطبيق Claude](https://claude.com/download) على Windows أو Mac، وادخل بحساب عليه اشتراك مدفوع.
+2. **على Windows بس:** نزّل [Git for Windows](https://git-scm.com/download/win)، وسيب كل الاختيارات زي ما هي، واقفل تطبيق Claude وافتحه تاني.
+3. افتح تبويب **Code** واختار أي فولدر، مثلًا Documents.
+4. الصق سطر التثبيت، ووافق لما يطلب يشغّل أمر، وافتح session جديدة لما يخلص.
+5. قول **"set up my job search"**. هيسألك كام سؤال، ويعمل الفولدر، ويقولك تفتح أنهي فولدر المرة الجاية.
+
+## تقدر تقول إيه
+
+اتكلم عادي، بالعربي أو الإنجليزي.
+
+| قول | تاخد |
+|---|---|
+| "جهّز لي البحث عن شغل" | فولدر خاص بيك من الـ CV بتاعك أو من أسئلة في 10 دقايق |
+| "دوّر لي على وظايف" | قايمة مترتبة من Wuzzuf وBayt وLinkedIn وغيرهم، من غير تكرار ولا إعلانات مقفولة ولا نصب |
+| "الوظيفة دي مناسبة ليا؟" | تقييم من 1 لـ 5، ودليل من الـ CV لكل شرط |
+| "ظبّط الـ CV على الوظيفة دي" | ملف Word وPDF بالعربي أو الإنجليزي، متراجع للـ ATS، بمعلومات حقيقية بس |
+| "اكتب رسالة للـ recruiter" | طلب ترشيح أو رسالة LinkedIn أو واتساب أو cover letter |
+| "جهّزني للإنترفيو" | أسئلة متوقعة بإجابات من شغلك، وتدريب، وكلام المرتب |
+| "إيه اللي عليا الأسبوع ده؟" | متابعة التقديمات ومواعيدها ومراجعة أسبوعية |
+| "العرض ده نصب؟" | معلومات البلد والفيزا وعلامات النصب، بمصادر |
+
+## معمول للسوق هنا
+
+- **المواقع:** Wuzzuf وForasna وBayt وNaukriGulf وGulfTalent وLinkedIn وصفحات التوظيف في الشركات.
+- **الشروط:** السعودة والتوطين، التراخيص المهنية، موقف التجنيد، السفر والفيزا.
+- **الفلوس:** صافي ولا إجمالي، التأمينات، أشهر البونص، وباقات الخليج (سكن، مواصلات، تذاكر، نهاية خدمة).
+- **كشف النصب:** رسوم الفيزا، طلب فلوس مقدمًا، عروض على الواتساب بس، ومكاتب غير مرخصة.
+- **أي مهنة:** محاسبة، مبيعات، موارد بشرية، هندسة، تشغيل، بيانات، تسويق.
+
+بتدوّر على شغل تكنولوجيا في أي مكان في العالم؟ [career-ops](https://github.com/career-ops-hq/career-ops) مشروع أكبر بكتير واختيار ممتاز. وظيفة صغير عن قصد، وفاهم المنطقة هنا.
+
+## حدوده بصراحة
+
+- بيقرا مواقع الوظايف زيك بالظبط. مش بيدخل بحسابك ولا بيلف على حدود المواقع، فساعات هتحتاج تلصق الإعلان بنفسك.
+- معلومات البلاد بداية كويسة، مش استشارة قانونية. راجع المصدر والتاريخ.
+- بياناتك بتفضل في فولدر خاص بيك، برا الـ repo ده. خليه خاص.
+
+## حاجة مش شغالة؟
+
+- الـ skill مش بتبدأ: افتح شات أو session **جديدة**.
+- رسالة عن `git` على Windows: نزّل Git for Windows وافتح التطبيق تاني.
+- أي حاجة تانية: [اكتب لي هنا](https://github.com/itsmahmoodfathi/wazifa/issues/new/choose) الأداة والجهاز والرسالة اللي ظهرت.
+
+التحديث والتفاصيل في [الصفحة الإنجليزي](README.md#update). مجاني برخصة [MIT](LICENSE).
+
+</div>

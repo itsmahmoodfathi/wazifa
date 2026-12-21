@@ -8,7 +8,7 @@ This repository is a job search method for Egypt and the Middle East, written as
    - find jobs: `find-jobs`
    - one job, is it a fit: `evaluate-job`
    - CV for a job, ATS check: `tailor-cv`
-   - messages, referral, cover letter: `outreach`
+   - messages, referral, cover letter: `job-outreach`
    - interview, salary, offer: `interview-and-offer`
    - tracker, follow-ups, weekly review: `track-applications`
    - the whole flow for one job: `apply-to-job`

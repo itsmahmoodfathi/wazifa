@@ -1,9 +1,7 @@
-**Claude Code:** paste `Install the plugin from https://github.com/itsmahmoodfathi/wazifa` into Claude Code, or run:
+**Install:** open the [README](https://github.com/itsmahmoodfathi/wazifa#install) and pick your AI tool. In Claude Code, paste:
 ```
-/plugin marketplace add itsmahmoodfathi/plugins
-/plugin install wazifa@itsmahmoodfathi
+Install the plugin from https://github.com/itsmahmoodfathi/wazifa
 ```
-**claude.ai:** Plugins, Add, Upload plugin, pick `wazifa-plugin.zip` (or upload the skill zips under Customize, Skills).
-**ChatGPT:** Skills, Create, Upload from your computer, pick a skill zip.
+**Already installed?** See [Update](https://github.com/itsmahmoodfathi/wazifa#update).
 
-Each `wazifa-<skill>.zip` is one self-contained skill. Changes: see CHANGELOG.md.
+**The files below** are for apps that need an upload: `wazifa-plugin.zip` is the whole plugin, and each other zip holds one skill. What changed: [CHANGELOG.md](https://github.com/itsmahmoodfathi/wazifa/blob/main/CHANGELOG.md).

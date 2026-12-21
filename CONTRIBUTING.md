@@ -10,3 +10,10 @@ Rules:
 - Never include real personal data in an issue, example or pull request.
 - Plain English, short sentences. Arabic examples welcome.
 - Skills stay tool-neutral where possible, so they work in Claude, ChatGPT, Gemini and other assistants.
+
+Run before a pull request:
+```bash
+python3 tools/privacy_check.py
+python3 tools/check_repo.py     # needs: pip install pyyaml
+python3 tests/run_tests.py      # needs: pip install pdfplumber
+```
