@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://github.com/itsmahmoodfathi/wazifa/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/itsmahmoodfathi/wazifa?label=release"></a>
-<a href="https://github.com/itsmahmoodfathi/wazifa/actions/workflows/validate.yml"><img alt="Tests on Windows, Mac and Linux" src="https://img.shields.io/github/actions/workflow/status/itsmahmoodfathi/wazifa/validate.yml?branch=main&label=Windows%20%C2%B7%20Mac%20%C2%B7%20Linux"></a>
+<a href="https://github.com/itsmahmoodfathi/wazifa/actions/workflows/validate.yml"><img alt="Tests on Windows and Linux" src="https://img.shields.io/github/actions/workflow/status/itsmahmoodfathi/wazifa/validate.yml?branch=main&label=Windows%20%C2%B7%20Linux"></a>
 <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 </p>
 
