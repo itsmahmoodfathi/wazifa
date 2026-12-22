@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CV = ROOT / "skills/tailor-cv/scripts"
 JOB = next((ROOT / "examples/sample-workspace/applications").glob("*Example Telecom*"))
 ARABIC = ROOT / "tests/cv-ar.md"
-KEYWORDS_AR = "Power BI, SQL, \u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a"
+KEYWORDS_AR = "Power BI, SQL Server, تحليل البيانات, مؤشرات الأداء, لوحات المتابعة"
 
 
 def py(script, *args, code=0):
@@ -37,7 +37,7 @@ def main():
             out = tmp / name
             print("    ", py(CV / "build_cv.py", md, "--out", out).strip().replace("\n", " | "))
             files = [out.with_suffix(".docx")] + [p for p in [out.with_suffix(".pdf")] if p.exists()]
-            py(CV / "ats_check.py", *files, "--keywords", kw)
+            py(CV / "ats_check.py", *files, "--keywords", kw, "--min-coverage", 100 if md == ARABIC else 70)
             print(f"ok   {name}: {len(files)} file(s) pass the ATS check")
         if "--need-pdf" in sys.argv:
             assert (tmp / "Arabic CV.pdf").exists(), "no PDF was made"

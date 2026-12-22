@@ -24,7 +24,7 @@ description: 'Builds a tailored, ATS-safe CV for one job in English or Arabic fr
 2. Save the keyword list from FIT.md (true ones only) to `keywords.txt`, one per line.
 3. Export: `python3 "<this skill folder>/scripts/build_cv.py" "<job folder>/cv.md" --out "<job folder>/Firstname Lastname CV"`. It writes .docx with nothing to install, and .pdf with the Chrome or Edge already on the computer (or LibreOffice). On Windows, if `python3` is not found, use `py -3` or `python`. Without Python, paste cv.md into Word or Google Docs with plain headings and bullets, then export PDF.
 4. Check: `python3 "<this skill folder>/scripts/ats_check.py" "<job folder>/Firstname Lastname CV.pdf" "<job folder>/Firstname Lastname CV.docx" --keywords "<job folder>/keywords.txt" --out "<job folder>/ats-report.md"`.
-5. Fix every FAIL and rerun until it passes. Coverage target 70% or more of the true keywords. Never add an untrue keyword to raise the score. If a PDF row says NOT CHECKED, the .docx result still counts; offer the one install command it prints.
+5. Fix every FAIL and rerun until it passes. Coverage target 70% or more of the true keywords. Never add an untrue keyword to raise the score. For an Arabic CV, tell the user to upload the .docx when the site accepts it: many systems misread Arabic in any PDF. If a PDF row says NOT CHECKED, the .docx result still counts; offer the one install command it prints.
 6. Hiring-manager pass: reread the CV as the hiring manager in FIT.md. Does the top third answer the 3 doubts? Fix what the facts allow; leave the rest for interview prep.
 7. If PDF export or Python is not available, say so and give the user the steps to export it themselves.
 

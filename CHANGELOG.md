@@ -4,6 +4,7 @@
 - Works in more AI tools: Claude app, Claude Code, Codex and ChatGPT desktop, Gemini CLI, Cursor and Copilot. New pages in English and Arabic with a demo and steps for each tool.
 - `outreach` is now `job-outreach`, so tools that show only the name understand it. LinkedIn notes stay under 200 characters, the free limit.
 - The CV builder needs no packages, and makes the PDF with the Chrome or Edge you already have. The ATS check reads Word files without packages.
+- Fixed: the ATS check missed Arabic keywords in PDFs, for example "مؤشرات الأداء".
 - Fixed: four skills had a broken description, so some tools skipped them.
 - Setup creates the workspace with one script on Windows, Mac and Linux, and never overwrites your files.
 

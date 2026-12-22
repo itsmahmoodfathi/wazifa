@@ -18,12 +18,17 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
 TASHKEEL = re.compile('[' + chr(0x64B) + '-' + chr(0x652) + chr(0x670) + chr(0x640) + ']')
 BIDI = re.compile('[' + chr(0x200E) + chr(0x200F) + chr(0x202A) + '-' + chr(0x202E) + chr(0x2066) + '-' + chr(0x2069) + ']')
+ARABIC = re.compile('[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefc]')
+SHAPES = re.compile('[\ufb50-\ufdff\ufe70-\ufefc]+')
+LTR_RUN = re.compile('[A-Za-z0-9](?:[^\u0600-\u060b\u060d-\u06ff\ufb50-\ufdff\ufe70-\ufefc]*[A-Za-z0-9])?')
+LOOKALIKE = str.maketrans({0x06BE: 'ه', 0x06C1: 'ه', 0x06CC: 'ي', 0x06A9: 'ك'})  # Persian and Urdu twins that PDFs use
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.-]+')
 PHONE = re.compile(r'(\+\d{1,3}[\s-]?)?\(?\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}')
 HEADINGS = {
@@ -44,35 +49,40 @@ DATE_STYLES = {
 def norm(text):
     text = TASHKEEL.sub('', BIDI.sub('', text.lower()))
     text = re.sub('[إأآٱ]', 'ا', text).replace('ة', 'ه').replace('ى', 'ي')
+    text = text.translate(LOOKALIKE)
     text = text.replace(' ', ' ')
     return re.sub(r'\s+', ' ', text)
 
 
+def logical(line):
+    """A PDF line as drawn from left to right, back to reading order when it has Arabic."""
+    if not ARABIC.search(line):
+        return line
+    return LTR_RUN.sub(lambda m: m.group(0)[::-1], line[::-1])
+
+
 def read_pdf(path):
     info = {'pages': None, 'images': 0}
-    text = ''
     try:
         import pdfplumber
         with pdfplumber.open(path) as pdf:
             info['pages'] = len(pdf.pages)
             info['images'] = sum(len(p.images) for p in pdf.pages)
             text = '\n'.join((p.extract_text() or '') for p in pdf.pages)
+        text = '\n'.join(logical(line) for line in text.splitlines())
     except ImportError:
-        try:
-            from pypdf import PdfReader
+        if shutil.which('pdftotext'):
+            text = subprocess.run(['pdftotext', path, '-'], capture_output=True, encoding='utf-8', errors='replace').stdout
+        else:
+            try:
+                from pypdf import PdfReader
+            except ImportError:
+                return None, info
             r = PdfReader(path)
             info['pages'] = len(r.pages)
             text = '\n'.join((p.extract_text() or '') for p in r.pages)
-        except ImportError:
-            if shutil.which('pdftotext'):
-                text = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, encoding='utf-8', errors='replace').stdout
-            else:
-                return None, info
-    # pdftotext keeps right-to-left (Arabic) text in reading order; most Python readers reverse it
-    if shutil.which('pdftotext'):
-        alt = subprocess.run(['pdftotext', path, '-'], capture_output=True, encoding='utf-8', errors='replace').stdout
-        if alt.strip():
-            text = alt
+    # PDFs store Arabic as joined letter shapes: turn them back into plain letters
+    text = SHAPES.sub(lambda m: unicodedata.normalize('NFKC', m.group(0)), text)
     return BIDI.sub(' ', text), info
 
 
@@ -124,7 +134,8 @@ def load_keywords(arg):
 
 def has_phrase(haystack, phrase):
     n = norm(phrase)
-    return re.search(r'(?<![\w])' + re.escape(n) + r'(?:s|es|d|ed|ing)?(?![\w])', haystack) is not None
+    # some PDF readers return the joined letter lam-alef the wrong way round
+    return any(re.search(r'(?<![\w])' + re.escape(x) + r'(?:s|es|d|ed|ing)?(?![\w])', haystack) for x in {n, n.replace('لا', 'ال')})
 
 
 def check(path, keywords, min_cov):
