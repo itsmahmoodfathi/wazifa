@@ -19,7 +19,7 @@
 <details open>
 <summary><b>تطبيق Claude أو claude.ai (الأسهل، وعلى الخطة المجانية كمان)</b></summary>
 
-1. افتح **Customize** وبعدها **Plugins** وبعدها **Add** وبعدها **Add marketplace**.
+1. افتح **Plugins** من القايمة الجانبية، وبعدها **Add** وبعدها **Add marketplace**. (في بعض حسابات الشغل هتلاقي **Customize** الأول، و **Plugins** جواها.)
 2. الصق `itsmahmoodfathi/plugins` ووافق.
 3. دوس **Add** جنب **wazifa**.
 4. افتح شات جديد وقول **"set up my job search"**.

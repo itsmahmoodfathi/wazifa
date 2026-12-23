@@ -7,7 +7,7 @@ Input format (the same as profile/master-cv.md):
   ## Summary            plain paragraph
   ## Experience         "### Title | Company | City | Mon YYYY - Present" then "- bullet" lines
   ## Any other section  "###" sub-items, bullets and paragraphs
-Arabic CVs: write the same structure with Arabic text; the document switches to right-to-left when most text is Arabic.
+Arabic CVs: write the same structure with Arabic text; the document switches to right-to-left when most section headings or most text is Arabic.
 A "### ..." item that contains "(hidden)" is skipped. HTML comments are ignored.
 
 Usage: python3 build_cv.py cv.md --out "Firstname Lastname CV" [--font Arial] [--size 10.5] [--no-pdf]
@@ -34,6 +34,10 @@ W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 
 
 def is_arabic_text(text):
+    """Arabic section headings decide it: a CV full of English tool names is still an Arabic CV."""
+    heads = [h for h in re.findall(r'^##? (?!#)(.+)$', text, re.M) if h.strip().lower() not in CONTACT_HEADINGS]
+    if heads and sum(1 for h in heads if ARABIC.search(h)) * 2 > len(heads):
+        return True
     letters = re.findall('[A-Za-z\u0600-\u06ff]', text)
     return bool(letters) and sum(1 for c in letters if ARABIC.match(c)) / len(letters) > 0.5
 

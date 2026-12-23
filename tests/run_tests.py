@@ -5,6 +5,7 @@ Usage: python3 tests/run_tests.py      Needs: pip install pdfplumber (only to re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +40,12 @@ def main():
             files = [out.with_suffix(".docx")] + [p for p in [out.with_suffix(".pdf")] if p.exists()]
             py(CV / "ats_check.py", *files, "--keywords", kw, "--min-coverage", 100 if md == ARABIC else 70)
             print(f"ok   {name}: {len(files)} file(s) pass the ATS check")
+        mixed = tmp / "mixed.md"  # an Arabic CV that is mostly English tool names
+        mixed.write_text("## الملخص\nمحلل بيانات\n\n## المهارات\n- " + "Power BI, SQL Server, Python, " * 5, encoding="utf-8")
+        py(CV / "build_cv.py", mixed, "--out", tmp / "Mixed", "--no-pdf")
+        with zipfile.ZipFile(tmp / "Mixed.docx") as z:
+            assert "<w:bidi/>" in z.read("word/document.xml").decode("utf-8"), "Arabic CV was laid out left to right"
+        print("ok   Arabic CV with many English terms")
         if "--need-pdf" in sys.argv:
             assert (tmp / "Arabic CV.pdf").exists(), "no PDF was made"
         py(CV / "ats_check.py", JOB / "cv.md", "--keywords", "SAP, Oracle, payroll", code=1)

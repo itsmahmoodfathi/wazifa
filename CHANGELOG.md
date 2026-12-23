@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 (2026-12-23)
+- Fixed: an Arabic CV with many English terms was laid out left to right.
+
 ## 0.2.0 (2026-12-22)
 - Works in more AI tools: Claude app, Claude Code, Codex and ChatGPT desktop, Gemini CLI, Cursor and Copilot. New pages in English and Arabic with a demo and steps for each tool.
 - `outreach` is now `job-outreach`, so tools that show only the name understand it. LinkedIn notes stay under 200 characters, the free limit.

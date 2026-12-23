@@ -19,12 +19,12 @@
 
 Pick your AI tool. The Claude app is the easiest: no terminal, and it works on the free plan too.
 
-<img alt="Four steps in the Claude app: Customize, Plugins, Add. Add marketplace and paste itsmahmoodfathi/plugins. Press Add next to wazifa. Open a new chat and say: set up my job search" src="assets/readme-install.png" width="100%">
+<img alt="Four steps in the Claude app: Plugins, Add. Add marketplace and paste itsmahmoodfathi/plugins. Press Add next to wazifa. Open a new chat and say: set up my job search" src="assets/readme-install.png" width="100%">
 
 <details open>
 <summary><b>Claude app or claude.ai</b></summary>
 
-1. Open **Customize**, then **Plugins**, then **Add**, then **Add marketplace**.
+1. Open **Plugins** in the sidebar, then **Add**, then **Add marketplace**. (Some work accounts still show **Customize** first, with **Plugins** inside it.)
 2. Paste `itsmahmoodfathi/plugins` and confirm.
 3. Press **Add** next to **wazifa**.
 4. Open a new chat and say **"set up my job search"**.
@@ -169,7 +169,7 @@ The CV builder needs Python 3 only, and uses the Chrome or Edge you already have
 
 | Tool | How |
 |---|---|
-| Claude app | **Customize**, **Plugins**, then update the plugin |
+| Claude app | **Plugins**, then update the plugin |
 | Claude Code | `claude plugin marketplace update itsmahmoodfathi`, then `claude plugin update wazifa@itsmahmoodfathi` |
 | Codex | `codex plugin marketplace upgrade`, then the `codex plugin add` line again |
 | Gemini CLI | `gemini extensions update wazifa` |
