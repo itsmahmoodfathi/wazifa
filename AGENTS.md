@@ -2,6 +2,9 @@
 
 This repository is a job search method for Egypt and the Middle East, written as Agent Skills (plain Markdown). It works in Claude Code and Claude (as a plugin or uploaded skills), and in any assistant that can read files: ChatGPT projects, Codex, Gemini CLI, Cursor and others.
 
+## Did the user only give you this link?
+"Install it", "get it", "نزّلها" or "ثبّتها" means: install the plugin in the tool you are running in. A clone is not an install. The commands for each tool are in README.md under "For AI assistants". In Claude Code: `claude plugin marketplace add itsmahmoodfathi/plugins`, then `claude plugin install wazifa@itsmahmoodfathi`.
+
 ## How to use it in an assistant without plugin support
 1. Read the skill that matches the user's request in `skills/<name>/SKILL.md` and follow it.
    - set up or import a CV: `job-search-setup`

@@ -39,6 +39,8 @@ Install the plugin from https://github.com/itsmahmoodfathi/wazifa
 
 وبعدها افتح session جديدة وقول **"set up my job search"**.
 
+**على الويب (claude.ai/code):** الـ session الجديدة مش بتحتفظ بالإضافة لو ثبّتها جوه session تانية. ضيفها مرة واحدة لحسابك: افتح [claude.ai/customize/plugins](https://claude.ai/customize/plugins)، وضيف الـ marketplace ده: `itsmahmoodfathi/plugins`، وبعدها **wazifa**، وافتح session جديدة.
+
 </details>
 
 <details>
