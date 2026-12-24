@@ -84,8 +84,8 @@ npx skills@latest add itsmahmoodfathi/wazifa
 <details>
 <summary><b>ChatGPT على الويب أو تطبيق Gemini</b></summary>
 
-1. نزّل ملفات الـ skills من [آخر إصدار](https://github.com/itsmahmoodfathi/wazifa/releases/latest) وفك الضغط.
-2. اعمل Project في ChatGPT أو Gem في Gemini وضيف ملفات `SKILL.md`.
+1. نزّل ملفات الـ skills من [آخر إصدار](https://github.com/itsmahmoodfathi/wazifa/releases/latest).
+2. **ChatGPT:** فك الضغط، واعمل Project، وضيف ملفات `SKILL.md` ومعاها `guided-setup.md` من ملف الـ setup. **تطبيق Gemini** (حساب شخصي، من الكمبيوتر): افتح **Skills** وبعدها **Create** وبعدها **Upload** واختار الـ zip زي ما هو.
 3. قول: **"امشي على ملف SKILL.md المناسب لطلبي"**.
 
 </details>
@@ -98,7 +98,21 @@ npx skills@latest add itsmahmoodfathi/wazifa
 2. **على Windows بس:** نزّل [Git for Windows](https://git-scm.com/download/win)، وسيب كل الاختيارات زي ما هي، واقفل تطبيق Claude وافتحه تاني.
 3. افتح تبويب **Code** واختار أي فولدر، مثلًا Documents.
 4. الصق سطر التثبيت، ووافق لما يطلب يشغّل أمر، وافتح session جديدة لما يخلص.
-5. قول **"set up my job search"**. هيسألك كام سؤال، ويعمل الفولدر، ويقولك تفتح أنهي فولدر المرة الجاية.
+5. قول **"set up my job search"**. هيعرض عليك كام اختيار، ويجهّز كل حاجة، ويقولك ترجع لها إزاي المرة الجاية.
+
+## اختار مكانه
+
+أول مرة قول **"set up my job search"** واختار اللي يناسبك. وتقدر تغيّره بعدين: قول **"change my setup"**.
+
+| اختيارك | مناسب لمين | اللي بيحصل |
+|---|---|---|
+| **على جهازي** | أغلب الناس اللي معاها لابتوب | بيعمل فولدر ويشتغل جواه |
+| **في مشروع AI** | الويب والموبايل | بيديك ملف واحد تضيفه لمشروع في Claude أو ChatGPT |
+| **الاتنين** | لابتوب في البيت وموبايل برّه | الفولدر هو الأصل، والمشروع بياخد الملف |
+| **في repository خاص أونلاين** | اللي بيستخدم GitHub أصلًا | بيحفظ الملفات هناك بعد موافقتك |
+| **أجرّب بس** | تجربة سريعة | مفيش حاجة بتتحفظ |
+
+الملفات فيها الـ CV بتاعك والمرتب اللي عايزه، فخلي المشروع أو الـ repository خاص بيك.
 
 ## تقدر تقول إيه
 

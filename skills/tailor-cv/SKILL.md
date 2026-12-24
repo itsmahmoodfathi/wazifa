@@ -5,6 +5,8 @@ description: 'Builds a tailored, ATS-safe CV for one job in English or Arabic fr
 
 # Tailor the CV
 
+**First use, or after an update:** look for `SETUP.md` in the workspace (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../job-search-setup/VERSION`, follow `../job-search-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 ## Inputs
 - The job folder `applications/YYYY-MM Company - Role/` with `JD.md` and `FIT.md`. If FIT.md is missing, run the evaluate-job skill first.
 - `profile/master-cv.md`, `profile/claims.md`, `profile/story-bank.md`, `profile/PROFILE.md` (CV language, photo, pages).

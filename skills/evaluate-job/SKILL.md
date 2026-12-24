@@ -5,6 +5,8 @@ description: 'Reads one job post and decides if it is worth applying, with a 1 t
 
 # Evaluate a job
 
+**First use, or after an update:** look for `SETUP.md` in the workspace (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../job-search-setup/VERSION`, follow `../job-search-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 Act as a sceptical recruiter for this role who also wants the candidate to win. Use only true facts from the workspace.
 
 ## Inputs

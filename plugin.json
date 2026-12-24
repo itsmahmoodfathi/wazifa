@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wazifa",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Job search for Egypt and the Middle East: find fitting jobs on local boards, check fit and red flags, tailor an ATS-safe CV in English or Arabic, write outreach, prepare for interviews and offers, and track every application. You press Submit.",
   "author": {
     "name": "itsmahmoodfathi",

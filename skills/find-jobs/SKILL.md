@@ -5,6 +5,8 @@ description: 'Searches Egyptian, Gulf and remote job boards and company career p
 
 # Find jobs
 
+**First use, or after an update:** look for `SETUP.md` in the workspace (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../job-search-setup/VERSION`, follow `../job-search-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 ## Before searching
 1. Open the workspace (rules in the job-search-setup skill) and read `AGENTS.md`, `profile/PROFILE.md`, `sources.md` and `applications/TRACKER.md`.
 2. Read the mena-market-guide skill: `../mena-market-guide/references/boards.md` for each market in the profile and `../mena-market-guide/references/red-flags.md`.

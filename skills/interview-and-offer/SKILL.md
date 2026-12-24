@@ -5,6 +5,8 @@ description: 'Prepares the user for an interview and for the offer in Egypt and 
 
 # Interview and offer
 
+**First use, or after an update:** look for `SETUP.md` in the workspace (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../job-search-setup/VERSION`, follow `../job-search-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 ## Interview prep
 1. Read the job folder (JD.md, FIT.md, the CV sent, NOTE.md) and `profile/story-bank.md`.
 2. Research the company: what it does, size, recent news (last 6 months), the interviewer's role if known. Note sources and dates.

@@ -5,6 +5,8 @@ description: 'The full flow for one job, from link to a ready application: check
 
 # Apply to a job (full flow)
 
+**First use, or after an update:** look for `SETUP.md` in the workspace (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../job-search-setup/VERSION`, follow `../job-search-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 Act as a senior recruiter and hiring manager for this role. The goal is an application that a human and an ATS both rate highly, built only from true facts.
 
 ## Steps

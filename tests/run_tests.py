@@ -34,6 +34,22 @@ def main():
         assert (ws / "profile/PROFILE.md").read_text(encoding="utf-8") == "mine", "setup overwrote a file"
         print("ok   workspace")
 
+        # one packed file for AI projects, and back again
+        wf = ROOT / "skills/job-search-setup/scripts/workspace_file.py"
+        one, back = tmp / "Wazifa workspace.md", tmp / "على الكمبيوتر"
+        (ws / "SETUP.md").write_text("- Plugin version: 0\n", encoding="utf-8")
+        py(wf, "pack", ws, one, "AGENTS.md", "SETUP.md", "sources.md", "profile", "applications")
+        py(wf, "pack", ws, one, "AGENTS.md", "SETUP.md", "sources.md", "profile", "applications")
+        assert "(8 files added)" in py(wf, "unpack", one, back)
+        assert (back / "profile/PROFILE.md").read_text(encoding="utf-8").strip() == "mine"
+        (back / "SETUP.md").write_text("changed", encoding="utf-8")
+        assert "kept yours, the packed one is different: SETUP.md" in py(wf, "unpack", one, back)
+        assert (back / "SETUP.md").read_text(encoding="utf-8") == "changed", "unpack overwrote a file"
+        (tmp / "bad.md").write_text("===== FILE: ../../evil.md =====\nx\n", encoding="utf-8")
+        py(wf, "unpack", tmp / "bad.md", back, code=1)
+        assert not (tmp.parent / "evil.md").exists(), "wrote outside the folder"
+        print("ok   one packed file, both ways")
+
         for name, md, kw in (("Nour Hassan CV", JOB / "cv.md", JOB / "keywords.txt"), ("Arabic CV", ARABIC, KEYWORDS_AR)):
             out = tmp / name
             print("    ", py(CV / "build_cv.py", md, "--out", out).strip().replace("\n", " | "))

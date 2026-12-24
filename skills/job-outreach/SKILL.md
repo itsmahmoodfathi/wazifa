@@ -5,6 +5,8 @@ description: 'Writes short, human outreach for a job in English or Arabic: a ref
 
 # Outreach
 
+**First use, or after an update:** look for `SETUP.md` in the workspace (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../job-search-setup/VERSION`, follow `../job-search-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 ## Find the right person (read-only)
 1. Referral first. In the user's browser (if connected) or by asking the user: search their LinkedIn connections at the company, then alumni of their university or MBA, then people who share a past employer. List up to 5 names with why each is a good ask.
 2. Then the hiring manager (the role the job reports to) and the recruiter who posted the job.
