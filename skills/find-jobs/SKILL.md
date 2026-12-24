@@ -5,7 +5,10 @@ description: 'Searches Egyptian, Gulf and remote job boards and company career p
 
 # Find jobs
 
-**First use, or after an update:** look for `SETUP.md` in the workspace (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../job-search-setup/VERSION`, follow `../job-search-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+**First step, always:** find the workspace: a folder with `AGENTS.md` and `profile/PROFILE.md` (check the current folder before you search elsewhere), or a project file named `Wazifa workspace.md`. Then read its `SETUP.md` and `../job-search-setup/VERSION`.
+- **No workspace, or it is still an empty template:** do what the person asked with only the facts it needs. Last line of your reply: offer the setup (`../job-search-setup/SKILL.md`).
+- **`SETUP.md` has the same version:** go on, and do not mention it.
+- **`SETUP.md` is missing or has another version:** the workspace is valid, only made with another version of this plugin. Go on, and end your reply with the "After an update" part at the bottom of this file.
 
 ## Before searching
 1. Open the workspace (rules in the job-search-setup skill) and read `AGENTS.md`, `profile/PROFILE.md`, `sources.md` and `applications/TRACKER.md`.
@@ -38,3 +41,8 @@ Respect each site's terms: no mass scraping, no logging in on the user's behalf,
 
 ## Weekly run
 If the user wants this weekly, suggest a scheduled task in their tool (Claude Code scheduled tasks, or a calendar reminder) that runs `find jobs` and only reports new jobs scored 4 or 5.
+
+## After an update
+Only when the first step found no `SETUP.md`, or another version in it. Do step 1 before you reply, so the person gets one message with their answer first and step 2 under it:
+1. Write `SETUP.md` now, without asking (it is this plugin's own note): `# Setup`, then the lines `- Plugin version: ` with the text of `../job-search-setup/VERSION`, `- Lives in: ` and `- Updated on: `. If the file exists, change only the version and the date.
+2. Add "New in this version:" with at most three lines from `../job-search-setup/references/whats-new.md`, and its "Ask:" question if you cannot answer it yourself.
